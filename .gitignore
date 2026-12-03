@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+coverage/
+
+# env
+.env
+.env.local
+
+# logs / IDE
+*.log
+.idea/
+.vscode/
+.DS_Store
+
+# test
+*.lcov
