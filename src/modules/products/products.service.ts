@@ -123,6 +123,14 @@ export class ProductsService {
     return saved;
   }
 
+  async softDelete(user: AuthUser, productId: string) {
+    const product = await this.findOne(user, productId);
+
+    await this.productsRepo.softDelete(product.id);
+    await this.redis.del(this.redis.productsByStoreKey(product.storeId));
+    return { id: product.id, deleted: true };
+  }
+
   private async ensureStoreBelongsToUser(user: AuthUser, storeId: string) {
     const store = await this.storesRepo.findOne({ where: { id: storeId } });
     if (!store) {

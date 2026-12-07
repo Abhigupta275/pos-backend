@@ -109,6 +109,16 @@
       }
     },
     {
+      "name": "Products - Soft Delete",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/products/{{productId}}"
+      }
+    },
+    {
       "name": "Inventory - List",
       "request": {
         "method": "GET",

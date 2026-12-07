@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -56,5 +57,14 @@ export class ProductsController {
     @Body() dto: UpdateProductDto,
   ) {
     return this.productsService.update(user, id, dto);
+  }
+
+  @Delete(':id')
+  @Roles(Role.MERCHANT_ADMIN, Role.STORE_MANAGER)
+  softDelete(
+    @CurrentUser() user: AuthUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.productsService.softDelete(user, id);
   }
 }
